@@ -1,16 +1,17 @@
 import { Form, redirect } from "react-router";
 import { createAccount, findBusinessBySlug, findUserByEmail } from "../lib/data.server";
-import { Logo } from "../components";
+import { GoogleButton, Logo } from "../components";
+import { googleEnabled } from "../lib/google.server";
 import { createUserSession, getUserId, hashPassword } from "../lib/auth.server";
 import { slugify } from "../lib/util";
 import { clientIp, rateLimit } from "../lib/security.server";
 import type { Route } from "./+types/signup";
 
-export const meta = () => [{ title: "Create account – Review Me" }];
+export const meta = () => [{ title: "Create account – Review Mi" }];
 
 export async function loader({ request }: Route.LoaderArgs) {
   if (await getUserId(request)) throw redirect("/dashboard");
-  return null;
+  return { google: googleEnabled() };
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -32,13 +33,14 @@ export async function action({ request }: Route.ActionArgs) {
   return createUserSession(user.id, "/dashboard?welcome=1");
 }
 
-export default function Signup({ actionData }: Route.ComponentProps) {
+export default function Signup({ loaderData, actionData }: Route.ComponentProps) {
   return (
     <main className="narrow">
       <p><Logo /></p>
       <h1 style={{ fontSize: 34 }}>Create your account</h1>
       <p className="muted">Free to start. No card needed.</p>
       {actionData?.error && <div className="error">{actionData.error}</div>}
+      {loaderData?.google && <GoogleButton />}
       <Form method="post">
         <label>Your name<input name="name" id="name" autoComplete="name" required /></label>
         <label>Store name<input name="store" id="store" placeholder="e.g. Nordlys Coffee" required /></label>

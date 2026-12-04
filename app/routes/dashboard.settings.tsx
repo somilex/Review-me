@@ -4,7 +4,7 @@ import { requireBusiness } from "../lib/auth.server";
 import { DEMO_MESSAGE, isDemo, safeWebsite } from "../lib/security.server";
 import type { Route } from "./+types/dashboard.settings";
 
-export const meta = () => [{ title: "Settings – Review Me" }];
+export const meta = () => [{ title: "Settings – Review Mi" }];
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { business } = await requireBusiness(request);

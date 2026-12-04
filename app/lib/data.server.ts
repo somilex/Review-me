@@ -59,3 +59,20 @@ export async function updateReview(businessId: string, id: string, data: Partial
 
 export const deleteReview = (businessId: string, id: string) =>
   db.delete(reviews).where(and(eq(reviews.businessId, businessId), eq(reviews.id, id)));
+
+export const findUserByGoogleId = async (googleId: string) =>
+  (await db.select().from(users).where(eq(users.googleId, googleId)).limit(1))[0] ?? null;
+
+// Google has proven the person owns this email, so the Google login takes over the account.
+// Any old password is removed, so whoever might have registered that email first loses access.
+export async function linkGoogle(userId: string, googleId: string) {
+  await db.update(users).set({ googleId, passwordHash: null }).where(eq(users.id, userId));
+}
+
+export async function createGoogleUser(a: { name: string; email: string; googleId: string }) {
+  const [user] = await db.insert(users).values({ name: a.name, email: a.email, googleId: a.googleId }).returning();
+  return user;
+}
+
+export const createBusiness = (ownerId: string, name: string, slug: string) =>
+  db.insert(businesses).values({ ownerId, name, slug }).returning();

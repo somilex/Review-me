@@ -6,7 +6,7 @@ import { fmtDate, summarize } from "../lib/util";
 import { DEMO_MESSAGE, isDemo } from "../lib/security.server";
 import type { Route } from "./+types/dashboard._index";
 
-export const meta = () => [{ title: "Reviews – Review Me" }];
+export const meta = () => [{ title: "Reviews – Review Mi" }];
 const FILTERS = ["all", "pending", "published", "hidden"] as const;
 
 export async function loader({ request }: Route.LoaderArgs) {

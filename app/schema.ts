@@ -7,7 +7,8 @@ export const users = pgTable("users", {
   id: text("id").primaryKey().$defaultFn(createId),
   email: text("email").notNull().unique(),
   name: text("name").notNull(),
-  passwordHash: text("password_hash").notNull(),
+  passwordHash: text("password_hash"), // null for accounts that only use Google login
+  googleId: text("google_id").unique(),
   createdAt: createdAt(),
 });
 

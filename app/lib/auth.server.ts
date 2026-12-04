@@ -24,17 +24,23 @@ export async function getUserId(request: Request) {
   return (session.get("userId") as string | undefined) ?? null;
 }
 
-export async function requireBusiness(request: Request) {
+export async function requireUser(request: Request) {
   const userId = await getUserId(request);
   if (!userId) throw redirect("/login");
   const found = await findUserWithBusiness(userId);
-  if (!found || !found.business) throw await logout(request);
+  if (!found) throw await logout(request);
+  return found;
+}
+
+export async function requireBusiness(request: Request) {
+  const found = await requireUser(request);
+  if (!found.business) throw redirect("/onboarding"); // e.g. new Google user who hasn't named a store yet
   return { user: found.user, business: found.business };
 }
 
 export async function login(email: string, password: string) {
   const user = await findUserByEmail(email.toLowerCase().trim());
-  if (!user) return null;
+  if (!user || !user.passwordHash) return null; // Google-only accounts have no password
   return (await bcrypt.compare(password, user.passwordHash)) ? user : null;
 }
 

@@ -5,7 +5,7 @@ import { fmtDate, summarize } from "../lib/util";
 import { clientIp, rateLimit, safeWebsite } from "../lib/security.server";
 import type { Route } from "./+types/r.$slug";
 
-export const meta = ({ data }: Route.MetaArgs) => [{ title: data ? `${data.business.name} reviews – Review Me` : "Reviews" }];
+export const meta = ({ data }: Route.MetaArgs) => [{ title: data ? `${data.business.name} reviews – Review Mi` : "Reviews" }];
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const b = await findBusinessBySlug(params.slug);
@@ -120,7 +120,7 @@ export default function PublicReviews({ loaderData, actionData }: Route.Componen
             </div>
           </section>
         </div>
-        <p className="powered">Reviews collected with <a href="/">Review Me</a></p>
+        <p className="powered">Reviews collected with <a href="/">Review Mi</a></p>
       </div>
     </div>
   );

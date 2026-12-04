@@ -34,7 +34,7 @@ export function ErrorBoundary() {
   return (
     <main className="narrow center">
       <h1>{msg}</h1>
-      <p><a href="/">Back to Review Me</a></p>
+      <p><a href="/">Back to Review Mi</a></p>
     </main>
   );
 }

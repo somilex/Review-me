@@ -2,7 +2,7 @@ import { Logo, Stars, Distribution } from "../components";
 import { getUserId } from "../lib/auth.server";
 import type { Route } from "./+types/_index";
 
-export const meta = () => [{ title: "Review Me – Product reviews for online stores" }];
+export const meta = () => [{ title: "Review Mi – Product reviews for online stores" }];
 
 export async function loader({ request }: Route.LoaderArgs) {
   return { loggedIn: !!(await getUserId(request)) };
@@ -28,7 +28,7 @@ export default function Landing({ loaderData }: Route.ComponentProps) {
         <section className="hero">
           <div>
             <h1>Turn happy customers into reviews that sell.</h1>
-            <p className="lead">Review Me collects star ratings and written reviews from your customers, lets you approve and answer them, and shows them on your store with one line of code.</p>
+            <p className="lead">Review Mi collects star ratings and written reviews from your customers, lets you approve and answer them, and shows them on your store with one line of code.</p>
             <div className="hero-actions">
               <a className="btn brand" href="/signup">Create your store page</a>
               <a className="btn ghost" href="/r/nordlys-coffee">See a live example</a>
@@ -77,7 +77,7 @@ export default function Landing({ loaderData }: Route.ComponentProps) {
           <a className="btn" href="/signup">Start collecting reviews</a>
         </div>
       </section>
-      <footer className="wrap">© {new Date().getFullYear()} Review Me</footer>
+      <footer className="wrap">© {new Date().getFullYear()} Review Mi</footer>
     </>
   );
 }

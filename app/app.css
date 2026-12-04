@@ -132,3 +132,6 @@ th { font-size: 13px; color: var(--mute); font-weight: 600; }
   .side .store { margin: 0 0 0 auto; }
   .pub-sum { position: static; }
 }
+.google { margin-bottom: 4px; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--mute); font-size: 14px; margin: 14px 0; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }

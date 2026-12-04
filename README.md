@@ -1,4 +1,4 @@
-# Review Me
+# Review Mi
 
 Product reviews for online stores. Store owners sign up, share a review link, approve and reply to reviews, and show them on any website with one script tag.
 
@@ -52,7 +52,7 @@ A `Dockerfile` is included for Fly.io, Railway or any Docker host. Netlify also 
 The code is laid out for this:
 
 - All database access is in `app/lib/data.server.ts`, so a Shopify layer reuses the same functions.
-- `businesses.shop_domain` links a Review Me store to a Shopify shop; `products.external_id` holds the Shopify product ID.
+- `businesses.shop_domain` links a Review Mi store to a Shopify shop; `products.external_id` holds the Shopify product ID.
 - `/api/<store>/reviews` already serves what a Shopify theme block needs.
 
 Steps when ready:

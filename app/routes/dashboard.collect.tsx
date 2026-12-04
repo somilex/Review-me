@@ -2,7 +2,7 @@ import { listProducts } from "../lib/data.server";
 import { requireBusiness } from "../lib/auth.server";
 import type { Route } from "./+types/dashboard.collect";
 
-export const meta = () => [{ title: "Collect & display – Review Me" }];
+export const meta = () => [{ title: "Collect & display – Review Mi" }];
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { business } = await requireBusiness(request);
